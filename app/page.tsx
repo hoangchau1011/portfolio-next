@@ -1,69 +1,204 @@
-import Image from "next/image";
+import ProfilePhoto from "@/components/profile-photo";
+import Link from "next/link";
+import {
+  Monitor,
+  Cpu,
+  Wifi,
+  Brain,
+  ArrowRight,
+} from "lucide-react";
+import MagneticButton from "@/components/motion/magnetic-button";
+import { projects } from "@/lib/projects";
+import InteractiveCard from "@/components/motion/interactive-card";
+const skillGroups = [
+  {
+    title: "Web Development",
+    icon: Monitor,
+    skills: ["React", "Next.js", "TypeScript"],
+    color: "bg-blue-100 text-blue-600 dark:bg-blue-950/50 dark:text-blue-400",
+  },
+  {
+    title: "Automation",
+    icon: Cpu,
+    skills: ["PLC Omron", "Ladder Logic", "Grafcet"],
+    color: "bg-orange-100 text-orange-600 dark:bg-orange-950/50 dark:text-orange-400",
+  },
+  {
+    title: "IoT",
+    icon: Wifi,
+    skills: ["ESP32", "C++", "Sensors"],
+    color: "bg-green-100 text-green-600 dark:bg-green-950/50 dark:text-green-400",
+  },
+  {
+    title: "AI & Xử lý ảnh",
+    icon: Brain,
+    skills: ["Python", "PyTorch", "U-Net"],
+    color: "bg-purple-100 text-purple-600 dark:bg-purple-950/50 dark:text-purple-400",
+  },
+];
+
+const projectStyles = {
+  blue: skillGroups[0],
+  orange: skillGroups[1],
+  green: skillGroups[2],
+  purple: skillGroups[3],
+};
 
 export default function Home() {
+  const featuredProjects = projects
+    .filter((project) => project.slug !== "portfolio")
+    .slice(0, 3);
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <main className="portfolio-container space-y-10 py-8">
+
+      {/* Giới thiệu */}
+      <section
+        id="home"
+        className="portfolio-hero rounded-2xl border border-[var(--portfolio-border)] p-6 sm:p-8"
+      >
+        <div className="candy-hero-layout">
+          <div className="candy-hero-content">
+            <p className="font-medium text-[color:var(--portfolio-accent)]">
+              Xin chào, mình là
+            </p>
+
+            <h1 className="portfolio-name mt-3 text-4xl font-bold tracking-tight sm:text-5xl">
+              Nguyễn Hoàng Châu
+            </h1>
+
+            <p className="mt-4 text-lg font-medium">
+              Physics Student · HCMUS
+            </p>
+
+            <p className="portfolio-description mt-2">
+              Automation · IoT · AI · Web Development
+            </p>
+
+            <div className="candy-hero-actions mt-6 flex flex-wrap gap-5">
+              <MagneticButton strength={0.5}>
+                <Link
+                  href="/projects"
+                  className="portfolio-button"
+                >
+                  Xem dự án
+                  <ArrowRight size={18} />
+                </Link>
+              </MagneticButton>
+
+              <MagneticButton strength={0.5}>
+                <Link
+                  href="/about"
+                  className="portfolio-button-outline"
+                >
+                  Về mình
+                </Link>
+              </MagneticButton>
+            </div>
+          </div>
+
+          <ProfilePhoto />
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      {/* Kỹ năng */}
+      <section>
+        <h2 className="portfolio-title mb-5 text-2xl font-bold">
+          Kỹ năng chuyên môn
+        </h2>
+
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {skillGroups.map((group, index) => {
+            const Icon = group.icon;
+
+            return (
+              <article
+                key={group.title}
+                data-tone={["blue", "orange", "green", "purple"][index]}
+                className="portfolio-card"
+              >
+                <div className={`w-fit rounded-xl p-3 ${group.color}`}>
+                  <Icon size={26} />
+                </div>
+
+                <h3 className="mt-4 font-semibold">
+                  {group.title}
+                </h3>
+
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {group.skills.map((skill) => (
+                    <span
+                      key={skill}
+                      className="portfolio-tag"
+                    >
+                      {skill}
+                    </span>
+                  ))}
+                </div>
+              </article>
+            );
+          })}
         </div>
-      </main>
-    </div>
+      </section>
+
+      {/* Dự án nổi bật */}
+      <section>
+        <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
+
+          <h2 className="portfolio-title text-2xl font-bold">
+            Dự án nổi bật
+          </h2>
+
+          <Link
+            href="/projects"
+            className="text-sm font-medium text-[color:var(--portfolio-accent)] hover:underline"
+          >
+            Xem tất cả →
+          </Link>
+
+        </div>
+
+        <div className="grid gap-4 md:grid-cols-3">
+          {featuredProjects.map((project) => {
+            const style =
+              projectStyles[
+              project.color as keyof typeof projectStyles
+              ] ?? projectStyles.blue;
+
+            const Icon = style.icon;
+
+            return (
+              <InteractiveCard
+                key={project.slug}
+                tone={project.color}
+                className="portfolio-card flex flex-col"
+                tilt={6}
+              >
+                <div className={`portfolio-cover flex h-28 items-center justify-center rounded-xl ${style.color}`}>
+                  <Icon size={42} />
+                </div>
+
+                <p className="mt-4 text-xs font-medium text-[color:var(--portfolio-accent)]">
+                  {project.category}
+                </p>
+
+                <h3 className="mt-2 flex-1 text-lg font-semibold">
+                  {project.title}
+                </h3>
+
+                <Link
+                  href={`/projects/${project.slug}`}
+                  className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-[color:var(--portfolio-accent)] hover:underline"
+                >
+                  Xem chi tiết
+                  <ArrowRight size={16} />
+                </Link>
+              </InteractiveCard>
+            );
+          })}
+        </div>
+      </section>
+
+    </main>
   );
 }

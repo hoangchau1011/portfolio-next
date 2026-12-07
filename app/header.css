@@ -1,0 +1,305 @@
+.portfolio-shell header.floating-header,
+.dark .portfolio-shell header.floating-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+
+    width: 100%;
+    padding: 14px 20px 8px;
+
+    border: none;
+    background: transparent;
+    backdrop-filter: none;
+
+    pointer-events: none;
+}
+
+.floating-header-inner {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 18px;
+
+    width: 100%;
+    max-width: 1120px;
+    margin-inline: auto;
+    padding: 11px 18px;
+
+    border: 1px solid rgb(255 255 255 / 70%);
+    border-radius: 19px;
+
+    background: rgb(255 255 255 / 50%);
+
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+
+    box-shadow:
+        0 5px 25px rgb(149 97 167 / 8%),
+        inset 0 1px 0 rgb(255 255 255 / 35%);
+
+    pointer-events: auto;
+    overflow: visible;
+
+    transition:
+        background-color 0.35s ease,
+        border-color 0.35s ease,
+        box-shadow 0.35s ease;
+}
+
+.dark .floating-header-inner {
+    background: rgb(52 48 64 / 68%);
+    border-color: rgb(255 255 255 / 20%);
+
+    box-shadow:
+        0 5px 25px rgb(0 0 0 / 10%),
+        inset 0 1px 0 rgb(255 255 255 / 8%);
+}
+
+.floating-brand {
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: -0.05em;
+    white-space: nowrap;
+    text-decoration: none;
+
+    transition: transform 0.3s ease;
+}
+
+.floating-brand:hover {
+    transform: scale(1.04);
+}
+
+.floating-brand span {
+    color: var(--portfolio-accent);
+}
+
+.floating-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
+.portfolio-shell .floating-header .floating-nav-link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 10px 12px;
+    border-radius: 10px;
+
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+    text-decoration: none;
+
+    color: var(--portfolio-text);
+
+    transition:
+        transform 0.25s ease,
+        background-color 0.25s ease,
+        color 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.portfolio-shell .floating-header .floating-nav-link::after {
+    content: none;
+}
+
+.portfolio-shell .floating-header .floating-nav-link:hover {
+    background: rgb(221 214 254 / 35%);
+    color: var(--portfolio-accent);
+    transform: translateY(-2px);
+}
+
+.dark .portfolio-shell .floating-header .floating-nav-link:hover {
+    background: rgb(255 255 255 / 12%);
+}
+
+.portfolio-shell .floating-header .floating-nav-link.is-active,
+.dark .portfolio-shell .floating-header .floating-nav-link.is-active {
+    color: #65418e;
+    font-weight: 600;
+
+    background: linear-gradient(120deg,
+            #ddd6fe,
+            #fbcfe8,
+            #fed7aa,
+            #ddd6fe);
+
+    background-size: 300% 300%;
+
+    animation: floatingNavGradient 7s ease infinite;
+
+    box-shadow: 0 4px 15px rgb(196 181 253 / 25%);
+}
+
+@keyframes floatingNavGradient {
+
+    0%,
+    100% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+}
+
+.portfolio-shell .floating-header .floating-nav-link:active {
+    transform: scale(0.95);
+}
+
+.floating-header-controls {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding-left: 12px;
+    border-left: 1px solid var(--studio-border);
+}
+
+.floating-header-controls>button,
+.floating-header-controls .color-control-button,
+.floating-menu-button {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+
+    border: 1px solid var(--studio-border);
+    border-radius: 11px;
+
+    background: rgb(255 255 255 / 25%);
+    color: var(--portfolio-text);
+
+    transition:
+        transform 0.25s ease,
+        background-color 0.25s ease,
+        border-color 0.25s ease;
+}
+
+.dark .floating-header-controls>button,
+.dark .floating-header-controls .color-control-button,
+.dark .floating-menu-button {
+    background: rgb(255 255 255 / 8%);
+}
+
+.floating-header-controls>button:hover,
+.floating-header-controls .color-control-button:hover,
+.floating-menu-button:hover {
+    background: rgb(221 214 254 / 35%);
+    border-color: #c4b5fd;
+    transform: translateY(-2px);
+}
+
+.floating-menu-button {
+    display: none;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+.floating-header :is(a, button):focus-visible {
+    outline: 2px solid #a78bca;
+    outline-offset: 3px;
+}
+
+@keyframes floatingMenuIn {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 960px) {
+    .floating-header-inner {
+        grid-template-columns: minmax(0, 1fr) auto auto;
+        gap: 10px;
+        padding: 10px 14px;
+    }
+
+    .floating-menu-button {
+        display: inline-flex;
+        grid-column: 2;
+        grid-row: 1;
+    }
+
+    .floating-header-controls {
+        grid-column: 3;
+        grid-row: 1;
+        padding-left: 8px;
+    }
+
+    .floating-navigation {
+        display: none;
+        grid-column: 1 / -1;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 5px;
+
+        padding-top: 12px;
+        border-top: 1px solid var(--studio-border);
+    }
+
+    .floating-navigation.is-open {
+        display: flex;
+        animation: floatingMenuIn 0.3s ease both;
+    }
+
+    .portfolio-shell .floating-header .floating-nav-link {
+        justify-content: flex-start;
+        padding: 12px 15px;
+        font-size: 14px;
+    }
+
+    .floating-header-controls .color-control-panel {
+        width: min(270px, calc(100vw - 48px));
+        right: 0;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .portfolio-shell header.floating-header,
+    .dark .portfolio-shell header.floating-header {
+        padding: 9px 10px 5px;
+    }
+
+    .floating-header-inner {
+        gap: 7px;
+        padding: 9px 12px;
+        border-radius: 15px;
+    }
+
+    .floating-brand {
+        font-size: 19px;
+    }
+
+    .floating-header-controls {
+        gap: 5px;
+    }
+
+    .floating-header-controls>button,
+    .floating-header-controls .color-control-button,
+    .floating-menu-button {
+        width: 34px;
+        height: 34px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .floating-header *,
+    .floating-header *::before,
+    .floating-header *::after {
+        animation: none !important;
+        transition: none !important;
+        transform: none !important;
+    }
+}

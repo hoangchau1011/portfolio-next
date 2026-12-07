@@ -1,0 +1,316 @@
+.studio-github-section {
+    width: 100%;
+    min-width: 0;
+    max-width: 960px;
+    margin: 40px auto 0;
+    padding-top: 28px;
+    border-top: 1px solid var(--studio-border);
+    scroll-margin-top: 110px;
+}
+
+.studio-github-section .studio-github-profile {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    width: 100%;
+    min-width: 0;
+    padding: 18px 20px;
+    margin-bottom: 22px;
+    border-radius: 18px;
+    box-sizing: border-box;
+
+    background: var(--studio-glass);
+    border: 1px solid var(--studio-border);
+    backdrop-filter: blur(12px);
+}
+
+.studio-github-profile>.studio-icon {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    border-radius: 14px;
+}
+
+.studio-github-profile h3 {
+    overflow-wrap: anywhere;
+    line-height: 1.5;
+}
+
+.studio-github-section .studio-github-count {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    gap: 3px;
+
+    min-width: 100px;
+    padding: 10px 15px;
+
+    border: 1px solid var(--studio-border);
+    border-radius: 12px;
+    background: rgb(221 214 254 / 25%);
+}
+
+.studio-github-count strong {
+    color: var(--portfolio-accent);
+    font-size: 25px;
+    line-height: 1.2;
+    font-weight: 700;
+}
+
+.studio-github-count span {
+    color: var(--portfolio-muted);
+    font-size: 11px;
+    white-space: nowrap;
+}
+
+.studio-github-section .studio-github-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 16px;
+    width: 100%;
+}
+
+.studio-github-grid .studio-github-card {
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    min-width: 0;
+    width: 100%;
+    padding: 18px;
+    border-radius: 18px;
+    box-sizing: border-box;
+
+    background: var(--studio-glass);
+    border: 1px solid var(--studio-border);
+    color: var(--portfolio-text);
+
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    text-decoration: none;
+
+    box-shadow: 0 5px 20px rgb(149 97 167 / 6%);
+
+    transition:
+        transform 0.3s ease,
+        background-color 0.3s ease,
+        border-color 0.3s ease,
+        box-shadow 0.3s ease;
+
+    animation: githubCardAppear 0.55s ease backwards;
+}
+
+.studio-github-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+
+    background: radial-gradient(ellipse at top right,
+            color-mix(in srgb,
+                var(--studio-tone, #ddd6fe) 25%,
+                transparent),
+            transparent 70%);
+}
+
+.studio-github-card:nth-child(2) {
+    animation-delay: 0.07s;
+}
+
+.studio-github-card:nth-child(3) {
+    animation-delay: 0.14s;
+}
+
+.studio-github-card:nth-child(4) {
+    animation-delay: 0.21s;
+}
+
+.studio-github-card:nth-child(5) {
+    animation-delay: 0.28s;
+}
+
+@keyframes githubCardAppear {
+    from {
+        opacity: 0;
+        translate: 0 15px;
+    }
+
+    to {
+        opacity: 1;
+        translate: 0 0;
+    }
+}
+
+.studio-github-card .studio-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 13px;
+}
+
+.studio-github-card h3 {
+    font-size: 17px;
+    line-height: 1.5;
+    word-break: normal;
+    overflow-wrap: anywhere;
+}
+
+.studio-github-card p {
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.studio-github-card .studio-repo-arrow {
+    flex-shrink: 0;
+    color: var(--portfolio-accent);
+    transition: transform 0.3s ease;
+}
+
+.studio-github-card .studio-repo-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+
+    margin-top: auto;
+    padding-top: 18px;
+}
+
+.studio-github-card .studio-repo-stat {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+
+    color: var(--portfolio-muted);
+    font-size: 12px;
+    line-height: 1;
+    white-space: nowrap;
+}
+
+.studio-repo-stat svg {
+    flex-shrink: 0;
+}
+
+.studio-github-card .studio-badge {
+    font-size: 11px;
+    padding: 5px 9px;
+}
+
+.studio-github-card>p:last-child {
+    margin-top: 14px;
+    padding-top: 12px;
+    border-top: 1px solid var(--studio-border);
+    font-size: 11px;
+}
+
+.studio-repo-skeleton {
+    border-radius: 8px;
+
+    background: linear-gradient(90deg,
+            rgb(221 214 254 / 20%),
+            rgb(251 207 232 / 50%),
+            rgb(254 215 170 / 30%),
+            rgb(221 214 254 / 20%));
+
+    background-size: 300% 100%;
+    animation: githubSkeleton 1.8s linear infinite;
+}
+
+@keyframes githubSkeleton {
+    from {
+        background-position: 300% 0;
+    }
+
+    to {
+        background-position: 0 0;
+    }
+}
+
+.dark .studio-github-grid .studio-github-card,
+.dark .studio-github-section .studio-github-profile {
+    background: rgb(255 255 255 / 8%);
+    border-color: rgb(255 255 255 / 22%);
+}
+
+.dark .studio-github-section .studio-github-count {
+    background: rgb(221 214 254 / 12%);
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .studio-github-grid .studio-github-card:hover {
+        transform: translateY(-5px);
+        background: var(--studio-glass-hover);
+        border-color: var(--studio-tone, #ddd6fe);
+
+        box-shadow: 0 10px 25px color-mix(in srgb,
+                var(--studio-tone, #ddd6fe) 30%,
+                transparent);
+    }
+
+    .studio-github-card:hover .studio-icon {
+        transform: scale(1.1) rotate(-5deg);
+    }
+
+    .studio-github-card:hover .studio-repo-arrow {
+        transform: translate(3px, -3px);
+    }
+}
+
+.studio-github-card:active {
+    transform: scale(0.98);
+}
+
+.studio-github-card:focus-visible {
+    outline: 2px solid var(--portfolio-accent);
+    outline-offset: 3px;
+}
+
+@media (max-width: 900px) {
+    .studio-github-section .studio-github-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 640px) {
+    .studio-github-section .studio-github-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .studio-github-section .studio-github-profile {
+        flex-wrap: wrap;
+        padding: 15px;
+        gap: 12px;
+    }
+
+    .studio-github-section .studio-github-count {
+        min-width: 80px;
+        padding: 8px 12px;
+    }
+
+    .studio-github-grid .studio-github-card {
+        padding: 16px;
+    }
+
+    .studio-github-section {
+        margin-top: 30px;
+        scroll-margin-top: 160px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .studio-github-section *,
+    .studio-github-section *::before,
+    .studio-github-section *::after {
+        animation: none !important;
+        transition: none !important;
+        transform: none !important;
+    }
+}
