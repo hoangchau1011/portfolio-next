@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
-
+import CommandPalette from "@/components/command-palette";
 import { ThemeToggle } from "@/components/theme-toggle";
 import ColorIntensity from "@/components/color-intensity";
 
@@ -143,6 +143,7 @@ export default function SiteHeader() {
                 </nav>
 
                 <div className="floating-header-controls">
+                    <CommandPalette />
                     <ThemeToggle />
                     <ColorIntensity />
                 </div>

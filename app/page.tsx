@@ -10,6 +10,7 @@ import {
 import MagneticButton from "@/components/motion/magnetic-button";
 import { projects } from "@/lib/projects";
 import InteractiveCard from "@/components/motion/interactive-card";
+import HomeOverview from "@/components/home-overview";
 const skillGroups = [
   {
     title: "Web Development",
@@ -50,7 +51,7 @@ export default function Home() {
     .slice(0, 3);
 
   return (
-    <main className="portfolio-container space-y-10 py-8">
+    <main className="portfolio-container space-y-10 py-8 home-redesign">
 
       {/* Giới thiệu */}
       <section
@@ -198,7 +199,7 @@ export default function Home() {
           })}
         </div>
       </section>
-
+      <HomeOverview />
     </main>
   );
 }

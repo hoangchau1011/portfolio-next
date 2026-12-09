@@ -1,7 +1,8 @@
 
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+
 import { ArrowUp } from "lucide-react";
 
 import {
@@ -14,47 +15,60 @@ import {
 export default function ScrollTools() {
     const [visible, setVisible] = useState(false);
 
-    const reducedMotion = useReducedMotion();
-
+    const lastVisible = useRef(false);
     const progress = useMotionValue(0);
 
+    const reducedMotion = useReducedMotion();
+
     const smoothProgress = useSpring(progress, {
-        stiffness: 180,
-        damping: 28,
-        mass: 0.4,
+        stiffness: 260,
+        damping: 30,
+        mass: 0.5,
         restDelta: 0.0001,
     });
 
     useEffect(() => {
         let frame = 0;
 
-        function updateScroll() {
+        function update() {
             frame = 0;
 
             const scrollTop = window.scrollY;
 
-            const scrollHeight =
+            const maxScroll =
                 document.documentElement.scrollHeight -
                 document.documentElement.clientHeight;
 
             const value =
-                scrollHeight > 0
-                    ? Math.min(
-                        1,
-                        Math.max(0, scrollTop / scrollHeight)
+                maxScroll > 0
+                    ? Math.max(
+                        0,
+                        Math.min(1, scrollTop / maxScroll)
                     )
                     : 0;
 
             progress.set(value);
 
-            setVisible(scrollTop > 300);
+            const nextVisible = scrollTop > 300;
+
+            if (lastVisible.current !== nextVisible) {
+                lastVisible.current = nextVisible;
+                setVisible(nextVisible);
+            }
         }
 
         function scheduleUpdate() {
-            if (frame) return;
-
-            frame = requestAnimationFrame(updateScroll);
+            if (!frame) {
+                frame = requestAnimationFrame(update);
+            }
         }
+
+        const resizeObserver =
+            typeof ResizeObserver !== "undefined"
+                ? new ResizeObserver(scheduleUpdate)
+                : null;
+
+        resizeObserver?.observe(document.body);
 
         window.addEventListener(
             "scroll",
@@ -66,13 +80,6 @@ export default function ScrollTools() {
             "resize",
             scheduleUpdate
         );
-
-        const resizeObserver =
-            typeof ResizeObserver !== "undefined"
-                ? new ResizeObserver(scheduleUpdate)
-                : null;
-
-        resizeObserver?.observe(document.body);
 
         scheduleUpdate();
 
@@ -89,16 +96,11 @@ export default function ScrollTools() {
 
             resizeObserver?.disconnect();
 
-            cancelAnimationFrame(frame);
+            if (frame) {
+                cancelAnimationFrame(frame);
+            }
         };
     }, [progress]);
-
-    function scrollToTop() {
-        window.scrollTo({
-            top: 0,
-            behavior: reducedMotion ? "auto" : "smooth",
-        });
-    }
 
     return (
         <>
@@ -121,10 +123,16 @@ export default function ScrollTools() {
                 className={`candy-back-top ${visible ? "is-visible" : ""
                     }`}
                 aria-label="Trở về đầu trang"
-                title="Trở về đầu trang"
-                tabIndex={visible ? 0 : -1}
                 aria-hidden={!visible}
-                onClick={scrollToTop}
+                tabIndex={visible ? 0 : -1}
+                onClick={() =>
+                    window.scrollTo({
+                        top: 0,
+                        behavior: reducedMotion
+                            ? "auto"
+                            : "smooth",
+                    })
+                }
             >
                 <ArrowUp size={21} />
             </button>

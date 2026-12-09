@@ -1,93 +1,109 @@
 
 "use client";
 
-import type { ReactNode, PointerEvent } from "react";
+import type {
+    PointerEvent,
+    ReactNode,
+} from "react";
+
 import {
     motion,
+    useMotionValue,
     useSpring,
     useReducedMotion,
 } from "motion/react";
 
-type MagneticButtonProps = {
+type Props = {
     children: ReactNode;
     strength?: number;
+    className?: string;
 };
 
 export default function MagneticButton({
     children,
-    strength = 0.5,
-}: MagneticButtonProps) {
+    strength = 0.35,
+    className = "",
+}: Props) {
     const reducedMotion = useReducedMotion();
 
-    const x = useSpring(0, {
-        stiffness: 250,
-        damping: 15,
+    const x = useMotionValue(0);
+    const y = useMotionValue(0);
+
+    const springX = useSpring(x, {
+        stiffness: 260,
+        damping: 22,
         mass: 0.5,
     });
 
-    const y = useSpring(0, {
-        stiffness: 250,
-        damping: 15,
+    const springY = useSpring(y, {
+        stiffness: 260,
+        damping: 22,
         mass: 0.5,
     });
-
-    function handleMove(
-        event: PointerEvent<HTMLSpanElement>
-    ) {
-        if (
-            reducedMotion ||
-            event.pointerType !== "mouse"
-        ) return;
-
-        const rect =
-            event.currentTarget.getBoundingClientRect();
-
-        const distanceX =
-            event.clientX - rect.left - rect.width / 2;
-
-        const distanceY =
-            event.clientY - rect.top - rect.height / 2;
-
-        x.set(
-            Math.max(-30, Math.min(30, distanceX * strength))
-        );
-
-        y.set(
-            Math.max(-22, Math.min(22, distanceY * strength))
-        );
-    }
 
     function reset() {
         x.set(0);
         y.set(0);
     }
 
+    function handlePointerMove(
+        event: PointerEvent<HTMLSpanElement>
+    ) {
+        if (
+            reducedMotion ||
+            event.pointerType !== "mouse"
+        ) {
+            reset();
+            return;
+        }
+
+        const bounds =
+            event.currentTarget.getBoundingClientRect();
+
+        const offsetX =
+            event.clientX -
+            bounds.left -
+            bounds.width / 2;
+
+        const offsetY =
+            event.clientY -
+            bounds.top -
+            bounds.height / 2;
+
+        x.set(
+            Math.max(
+                -24,
+                Math.min(24, offsetX * strength)
+            )
+        );
+
+        y.set(
+            Math.max(
+                -16,
+                Math.min(16, offsetY * strength)
+            )
+        );
+    }
+
     return (
         <span
-            className="candy-magnetic"
+            className={className}
             style={{
                 display: "inline-flex",
-                position: "relative",
-                padding: "12px",
-                margin: "-12px",
+                padding: 8,
+                margin: -8,
             }}
-            onPointerMove={handleMove}
+            onPointerMove={handlePointerMove}
             onPointerLeave={reset}
             onPointerCancel={reset}
             onBlur={reset}
         >
             <motion.span
-                className="candy-magnetic-inner"
                 style={{
                     display: "inline-flex",
-                    x: reducedMotion ? 0 : x,
-                    y: reducedMotion ? 0 : y,
+                    x: reducedMotion ? 0 : springX,
+                    y: reducedMotion ? 0 : springY,
                 }}
-                whileTap={
-                    reducedMotion
-                        ? undefined
-                        : { scale: 0.94 }
-                }
             >
                 {children}
             </motion.span>

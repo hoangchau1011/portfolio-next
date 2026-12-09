@@ -6,13 +6,18 @@ import { ExternalLink } from "lucide-react";
 import AnimatedBackground from "@/components/animated-background";
 import SiteHeader from "@/components/site-header";
 import { ThemeProvider } from "@/components/theme-provider";
-
+import { site, canIndex } from "@/lib/site";
 import "./globals.css";
 import "./github-repos.css";
 import "./profile-photo.css";
 import "./header.css";
 import "./interactions.css";
 import "./page-motion.css";
+import "./project-detail.css";
+import "./project-filter.css";
+import "./project-quick-view.css";
+import "./final-upgrade.css";
+import "./contact-mail.css";
 import PageEffects from "@/components/motion/page-effects";
 import ScrollTools from "@/components/motion/scroll-tools";
 const geistSans = Geist({
@@ -25,23 +30,60 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+
 export const metadata: Metadata = {
+  metadataBase: new URL(site.url),
+
   title: {
-    default: "Portfolio cá nhân",
+    default: `${site.author} | Portfolio`,
     template: "%s | Portfolio",
   },
-  description:
-    "Website cá nhân giới thiệu bản thân, kỹ năng chuyên môn, quá trình học tập và các dự án thực tế.",
+
+  description: site.description,
+
+  applicationName: site.name,
+
+  authors: [
+    {
+      name: site.author,
+    },
+  ],
+
   keywords: [
     "Portfolio",
     "Next.js",
+    "React",
     "TypeScript",
     "PLC",
     "IoT",
-    "Artificial Intelligence",
-    "Deep Learning",
+    "ESP32",
+    "Python",
+    "U-Net",
+    "Automation",
+    "Digital Electronics",
   ],
+
+  robots: {
+    index: canIndex,
+    follow: canIndex,
+  },
+
+  openGraph: {
+    type: "website",
+    locale: "vi_VN",
+    siteName: site.name,
+    title: `${site.author} | Portfolio`,
+    description: site.description,
+    url: site.url,
+  },
+
+  twitter: {
+    card: "summary",
+    title: `${site.author} | Portfolio`,
+    description: site.description,
+  },
 };
+
 
 export default function RootLayout({
   children,

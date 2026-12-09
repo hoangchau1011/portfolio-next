@@ -1,0 +1,316 @@
+.contact-mail-card {
+    width: 100%;
+    min-width: 0;
+    padding: 25px;
+    border-radius: 22px;
+}
+
+.contact-mail-header {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding-bottom: 20px;
+    margin-bottom: 22px;
+    border-bottom: 1px solid var(--studio-border);
+}
+
+.contact-mail-header .studio-icon {
+    width: 53px;
+    height: 53px;
+    border-radius: 16px;
+    flex-shrink: 0;
+}
+
+.contact-mail-header h2 {
+    margin: 5px 0;
+    font-size: 23px;
+    font-weight: 700;
+    color: var(--portfolio-text);
+}
+
+.contact-mail-header p {
+    font-size: 13px;
+}
+
+.contact-mail-form fieldset {
+    display: flex;
+    flex-direction: column;
+    gap: 19px;
+    min-width: 0;
+    padding: 0;
+    border: none;
+}
+
+.contact-mail-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.contact-mail-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+}
+
+.contact-mail-field label {
+    color: var(--portfolio-text);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.contact-mail-field input,
+.contact-mail-field textarea {
+    width: 100%;
+    min-width: 0;
+    padding: 12px 14px;
+
+    border: 1px solid var(--studio-border);
+    border-radius: 11px;
+
+    background: rgb(255 255 255 / 35%);
+    color: var(--portfolio-text);
+
+    font-size: 13px;
+    line-height: 1.65;
+    outline: none;
+
+    transition:
+        background-color 0.25s ease,
+        border-color 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+.contact-mail-field textarea {
+    min-height: 140px;
+    resize: vertical;
+}
+
+.contact-mail-field input::placeholder,
+.contact-mail-field textarea::placeholder {
+    color: var(--portfolio-muted);
+    opacity: 0.8;
+}
+
+.contact-mail-field input:focus,
+.contact-mail-field textarea:focus {
+    border-color: var(--portfolio-accent);
+    box-shadow: 0 0 0 3px rgb(196 181 253 / 25%);
+    background: rgb(255 255 255 / 50%);
+}
+
+.contact-mail-submit {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+
+    width: 100%;
+    padding: 13px 18px;
+
+    border: 1px solid rgb(167 139 202 / 35%);
+    border-radius: 12px;
+
+    background: linear-gradient(120deg,
+            #ddd6fe,
+            #fbcfe8,
+            #fed7aa);
+
+    color: #65418e;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        opacity 0.2s ease;
+}
+
+.contact-mail-submit:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 18px rgb(167 139 202 / 25%);
+}
+
+.contact-mail-submit:disabled {
+    opacity: 0.65;
+    cursor: wait;
+}
+
+.contact-mail-submit:focus-visible {
+    outline: 2px solid var(--portfolio-accent);
+    outline-offset: 3px;
+}
+
+.contact-mail-note {
+    margin-top: 14px;
+    font-size: 11px;
+    color: var(--portfolio-muted);
+    text-align: center;
+    line-height: 1.65;
+}
+
+.contact-mail-error {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 14px;
+    border: 1px solid rgb(244 114 182 / 30%);
+    border-radius: 10px;
+    background: rgb(254 226 226 / 65%);
+    color: #9f3456;
+    font-size: 12px;
+}
+
+.contact-mail-error svg {
+    flex-shrink: 0;
+}
+
+.contact-mail-success {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    padding: 30px 15px;
+    text-align: center;
+    animation: contactSuccessIn 0.35s ease-out;
+}
+
+.contact-success-icon {
+    display: grid;
+    place-items: center;
+    width: 75px;
+    height: 75px;
+    border-radius: 22px;
+    background: linear-gradient(135deg,
+            #d1fae5,
+            #a7f3d0);
+    color: #15803d;
+}
+
+.contact-mail-success h3 {
+    font-size: 21px;
+    font-weight: 700;
+    color: var(--portfolio-text);
+}
+
+.contact-mail-success p {
+    font-size: 13px;
+}
+
+.contact-mail-success button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+    cursor: pointer;
+}
+
+.contact-honeypot {
+    display: none !important;
+}
+
+.contact-mail-spinner {
+    animation: contactSpin 0.85s linear infinite;
+}
+
+.dark .contact-mail-field input,
+.dark .contact-mail-field textarea {
+    background: rgb(255 255 255 / 8%);
+}
+
+.dark .contact-mail-field input:focus,
+.dark .contact-mail-field textarea:focus {
+    background: rgb(255 255 255 / 15%);
+}
+
+.dark .contact-mail-error {
+    background: rgb(251 113 133 / 15%);
+    color: #fecdd3;
+}
+
+@keyframes contactSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes contactSuccessIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 640px) {
+    .contact-mail-card {
+        padding: 17px;
+        border-radius: 17px;
+    }
+
+    .contact-mail-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-mail-header h2 {
+        font-size: 20px;
+    }
+
+    .contact-mail-header .studio-icon {
+        width: 44px;
+        height: 44px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .contact-mail-card * {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .contact-mail-submit:hover {
+        transform: none;
+    }
+}
+
+.contact-mail-card {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 850px;
+    margin: 28px auto 0;
+    padding: 25px;
+    border-radius: 22px;
+}
+
+.contact-mail-card .contact-mail-header {
+    position: static;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    background: transparent !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    box-shadow: none !important;
+
+    border: none;
+    border-bottom: 1px solid var(--studio-border);
+    border-radius: 0;
+
+    padding: 0 0 20px;
+    margin: 0 0 22px;
+}
+
+@media (max-width: 640px) {
+    .contact-mail-card {
+        margin-top: 20px;
+        padding: 17px;
+        border-radius: 17px;
+    }
+}

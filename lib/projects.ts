@@ -11,23 +11,30 @@ export type Project = {
 };
 
 export const projects: Project[] = [
+
     {
-        slug: "portfolio",
-        title: "Portfolio cá nhân",
+        slug: "finance-planner",
+        title: "Finance Planner",
         description:
-            "Website giới thiệu bản thân, kỹ năng và các dự án cá nhân.",
-
+            "Website quản lý tài chính cá nhân, theo dõi thu chi và hỗ trợ lập kế hoạch tài chính.",
         details:
-            "Xây dựng website cá nhân bằng Next.js với các trang giới thiệu, danh sách dự án, bộ lọc theo tag và chế độ sáng/tối.",
-
+            "Ứng dụng quản lý tài chính cá nhân được xây dựng bằng Next.js App Router và TypeScript, tích hợp cơ sở dữ liệu Neon thông qua Prisma ORM và hệ thống xác thực Better Auth.",
         category: "Web Development",
-
-        tags: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
-
+        tags: [
+            "Next.js",
+            "React",
+            "TypeScript",
+            "Tailwind CSS",
+            "Prisma",
+            "Neon",
+            "Better Auth",
+            "Zod",
+            "Vitest",
+        ],
         color: "blue",
-
-        github: "https://github.com/hoangchau1011/portfolio-next",
+        github: "https://github.com/hoangchau1011/finance-planner",
     },
+
     {
         slug: "plc-automation",
         title: "Hệ thống điều khiển tự động PLC Omron",
@@ -60,22 +67,49 @@ export const projects: Project[] = [
 
         color: "green",
     },
+
+
     {
-        slug: "brats-segmentation",
-        title: "Phân vùng ảnh y tế khối u não",
-
+        slug: "nuclei-segmentation",
+        title: "Phân vùng ảnh tế bào bằng U-Net",
         description:
-            "Ứng dụng mô hình U-Net để phân vùng khối u trên ảnh MRI.",
-
+            "Ứng dụng mạng nơ-ron tích chập U-Net để phân vùng nhân tế bào trong hình ảnh kính hiển vi.",
         details:
-            "Nghiên cứu xử lý ảnh y tế trên bộ dữ liệu BraTS-GLI, thực hiện tiền xử lý, huấn luyện mô hình và đánh giá bằng Dice Score và IoU.",
-
+            "Nghiên cứu kiến trúc U-Net trong bài toán phân vùng ảnh tế bào, thực hiện tiền xử lý dữ liệu, huấn luyện mô hình và đánh giá kết quả dự đoán thông qua các chỉ số Dice Score và IoU.",
         category: "Artificial Intelligence",
-
-        tags: ["Python", "PyTorch", "U-Net", "BraTS-GLI"],
-
+        tags: [
+            "Python",
+            "PyTorch",
+            "U-Net",
+            "CNN",
+            "Deep Learning",
+            "Image Processing",
+            "Computer Vision",
+            "Google Colab",
+        ],
         color: "purple",
+        github: "https://github.com/hoangchau1011/cell-image-segmentation",
     },
+
+    {
+        slug: "traffic-light-ic",
+        title: "Mạch đèn giao thông điều khiển bằng IC số",
+        description:
+            "Ứng dụng kỹ thuật điện tử số để thiết kế mạch điều khiển đèn giao thông hoạt động theo chu kỳ.",
+        details:
+            "Nghiên cứu nguyên lý hoạt động của các IC số và ứng dụng kiến thức logic số trong thiết kế mạch điều khiển ba trạng thái đèn đỏ, vàng và xanh theo trình tự xác định.",
+        category: "Digital Electronics",
+        tags: [
+            "IC số",
+            "Digital Logic",
+            "Logic Gates",
+            "Digital Electronics",
+            "Circuit Design",
+            "Electronics",
+        ],
+        color: "orange",
+    },
+
 ];
 
 export function getProject(slug: string) {

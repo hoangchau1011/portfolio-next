@@ -2,152 +2,330 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+
 import {
-    Monitor,
-    Cpu,
-    Wifi,
-    Brain,
     ArrowLeft,
+    ArrowRight,
+    ArrowUpRight,
+    Target,
+    Layers,
+    Workflow,
+    BarChart3,
+    Lightbulb,
+    Code,
     ExternalLink,
 } from "lucide-react";
 
-import { getProject } from "@/lib/projects";
+import { projects } from "@/lib/projects";
+import { projectDetails } from "@/lib/project-details";
 
-const projectStyles = {
-    blue: {
-        icon: Monitor,
-        className:
-            "bg-blue-100 text-blue-600 dark:bg-blue-950/50 dark:text-blue-400",
-    },
-    orange: {
-        icon: Cpu,
-        className:
-            "bg-orange-100 text-orange-600 dark:bg-orange-950/50 dark:text-orange-400",
-    },
-    green: {
-        icon: Wifi,
-        className:
-            "bg-green-100 text-green-600 dark:bg-green-950/50 dark:text-green-400",
-    },
-    purple: {
-        icon: Brain,
-        className:
-            "bg-purple-100 text-purple-600 dark:bg-purple-950/50 dark:text-purple-400",
-    },
-};
+import ProjectGallery from "@/components/project-gallery";
+import InteractiveCard from "@/components/motion/interactive-card";
+import MagneticButton from "@/components/motion/magnetic-button";
 
 type Props = {
     params: Promise<{ slug: string }>;
 };
 
+export function generateStaticParams() {
+    return projects.map((project) => ({
+        slug: project.slug,
+    }));
+}
+
 export async function generateMetadata({
     params,
 }: Props): Promise<Metadata> {
     const { slug } = await params;
-    const project = getProject(slug);
+
+    const project = projects.find(
+        (item) => item.slug === slug
+    );
+
+    if (!project) {
+        return {
+            title: "Không tìm thấy dự án",
+        };
+    }
 
     return {
-        title: project?.title ?? "Không tìm thấy dự án",
-        description: project?.description,
+        title: project.title,
+        description: project.description,
     };
 }
 
-export default async function ProjectDetail({
+const candyColors: Record<string, string> = {
+    blue: "lavender",
+    orange: "peach",
+    green: "mint",
+    purple: "lilac",
+};
+
+export default async function ProjectDetailPage({
     params,
 }: Props) {
     const { slug } = await params;
-    const project = getProject(slug);
 
-    if (!project) {
-        notFound();
-    }
+    const project = projects.find(
+        (item) => item.slug === slug
+    );
 
-    const style =
-        projectStyles[
-        project.color as keyof typeof projectStyles
-        ] ?? projectStyles.blue;
+    if (!project) notFound();
 
-    const Icon = style.icon;
+    const detail = projectDetails[slug];
+
+    const candy =
+        candyColors[project.color] || "lavender";
+
+    const index = projects.findIndex(
+        (item) => item.slug === slug
+    );
+
+    const nextProject =
+        projects[(index + 1) % projects.length];
 
     return (
-        <main className="portfolio-container py-10">
-
-            {/* Quay lại */}
+        <main
+            className="portfolio-container candy-studio case-study"
+            data-candy={candy}
+        >
             <Link
                 href="/projects"
-                className="mb-6 inline-flex items-center gap-2 text-sm font-medium text-[color:var(--portfolio-accent)] hover:underline"
+                className="case-back-link"
             >
-                <ArrowLeft size={18} />
-                Quay lại dự án
+                <ArrowLeft size={17} />
+                Quay lại danh sách dự án
             </Link>
 
-            {/* Icon và lĩnh vực */}
-            <div
-                className={`flex h-48 flex-col items-center justify-center gap-3 rounded-2xl ${style.className}`}
-            >
-                <Icon size={64} aria-hidden="true" />
+            <section className="studio-glass case-hero">
+                <span className="studio-eyebrow">
+                    ✦ PROJECT CASE STUDY
+                </span>
 
-                <p className="font-medium">
+                <p className="case-category mt-4">
                     {project.category}
                 </p>
-            </div>
 
-            {/* Tiêu đề */}
-            <section className="mt-6">
-                <h1 className="text-3xl font-bold sm:text-4xl">
+                <h1 className="portfolio-title mt-3 text-3xl font-bold sm:text-4xl">
                     {project.title}
                 </h1>
 
-                <p className="portfolio-description mt-3">
+                <p className="portfolio-description mt-4 leading-relaxed">
                     {project.description}
                 </p>
+
+                <div className="case-tags">
+                    {project.tags.map((tag) => (
+                        <span key={tag} className="studio-badge">
+                            {tag}
+                        </span>
+                    ))}
+                </div>
+
+                <div className="case-hero-actions">
+                    {project.github && (
+                        <MagneticButton strength={0.25}>
+                            <a
+                                href={project.github}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="portfolio-button"
+                            >
+                                <Code size={18} />
+                                Source Code
+                                <ArrowUpRight size={16} />
+                            </a>
+                        </MagneticButton>
+                    )}
+
+                    {detail?.demo && (
+                        <MagneticButton strength={0.25}>
+                            <a
+                                href={detail.demo}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="portfolio-button-outline"
+                            >
+                                Live Demo
+                                <ExternalLink size={17} />
+                            </a>
+                        </MagneticButton>
+                    )}
+                </div>
+
+                <ProjectGallery
+                    key={slug}
+                    images={detail?.images ?? []}
+                />
             </section>
 
-            {/* Nội dung dự án */}
-            <section className="mt-6 grid gap-5 md:grid-cols-2">
-
-                <article className="portfolio-card">
+            {project.details && (
+                <section
+                    data-reveal=""
+                    className="studio-glass case-card"
+                >
                     <h2 className="text-xl font-semibold">
-                        Giới thiệu dự án
+                        Tổng quan dự án
                     </h2>
 
-                    <p className="portfolio-description mt-4">
-                        {project.details}
-                    </p>
-                </article>
+                    <div className="portfolio-description mt-4 whitespace-pre-line leading-relaxed">
+                        {Array.isArray(project.details)
+                            ? project.details.join("\n\n")
+                            : project.details}
+                    </div>
+                </section>
+            )}
 
-                <article className="portfolio-card">
-                    <h2 className="text-xl font-semibold">
+            <section data-reveal="" className="case-grid">
+                <InteractiveCard
+                    candy="lavender"
+                    className="studio-glass case-card"
+                    tilt={3}
+                >
+                    <div className="studio-icon">
+                        <Target size={25} />
+                    </div>
+
+                    <h2 className="mt-4 text-xl font-semibold">
+                        Mục tiêu dự án
+                    </h2>
+
+                    <p className="portfolio-description mt-3 text-sm leading-relaxed">
+                        {detail?.objective || project.description}
+                    </p>
+                </InteractiveCard>
+
+                <InteractiveCard
+                    candy="peach"
+                    className="studio-glass case-card"
+                    tilt={3}
+                >
+                    <div className="studio-icon">
+                        <Layers size={25} />
+                    </div>
+
+                    <h2 className="mt-4 text-xl font-semibold">
                         Công nghệ sử dụng
                     </h2>
 
-                    <div className="mt-4 flex flex-wrap gap-2">
+                    <div className="case-tags">
                         {project.tags.map((tag) => (
                             <span
                                 key={tag}
-                                className="portfolio-tag"
+                                className="studio-badge"
                             >
                                 {tag}
                             </span>
                         ))}
                     </div>
-                </article>
-
+                </InteractiveCard>
             </section>
 
-            {/* Mã nguồn */}
-            {project.github && (
-                <a
-                    href={project.github}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="portfolio-button mt-6"
-                >
-                    Xem mã nguồn GitHub
-                    <ExternalLink size={18} />
-                </a>
+            {detail && (
+                <>
+                    <section
+                        data-reveal=""
+                        className="studio-glass case-card"
+                    >
+                        <div className="case-section-heading">
+                            <div className="studio-icon">
+                                <Workflow size={25} />
+                            </div>
+
+                            <div>
+                                <span className="studio-eyebrow">
+                                    PROCESS
+                                </span>
+
+                                <h2 className="mt-1 text-xl font-semibold">
+                                    Quy trình thực hiện
+                                </h2>
+                            </div>
+                        </div>
+
+                        <ol className="case-timeline">
+                            {detail.process.map((step, index) => (
+                                <li
+                                    key={step}
+                                    className="case-timeline-item"
+                                >
+                                    <span className="case-step-number">
+                                        {String(index + 1).padStart(2, "0")}
+                                    </span>
+
+                                    <p>{step}</p>
+                                </li>
+                            ))}
+                        </ol>
+                    </section>
+
+                    <section
+                        data-reveal=""
+                        className="case-grid"
+                    >
+                        <InteractiveCard
+                            candy="mint"
+                            className="studio-glass case-card"
+                            tilt={3}
+                        >
+                            <div className="studio-icon">
+                                <BarChart3 size={25} />
+                            </div>
+
+                            <h2 className="mt-4 text-xl font-semibold">
+                                Kết quả đạt được
+                            </h2>
+
+                            <ul className="case-result-list">
+                                {detail.results.map((result) => (
+                                    <li key={result}>{result}</li>
+                                ))}
+                            </ul>
+                        </InteractiveCard>
+
+                        <InteractiveCard
+                            candy="pink"
+                            className="studio-glass case-card"
+                            tilt={3}
+                        >
+                            <div className="studio-icon">
+                                <Lightbulb size={25} />
+                            </div>
+
+                            <h2 className="mt-4 text-xl font-semibold">
+                                Kinh nghiệm rút ra
+                            </h2>
+
+                            <ul className="case-result-list">
+                                {detail.lessons.map((lesson) => (
+                                    <li key={lesson}>{lesson}</li>
+                                ))}
+                            </ul>
+                        </InteractiveCard>
+                    </section>
+                </>
             )}
 
+            {projects.length > 1 && (
+                <Link
+                    href={`/projects/${nextProject.slug}`}
+                    className="studio-glass case-next-project"
+                >
+                    <div>
+                        <span className="studio-eyebrow">
+                            NEXT PROJECT
+                        </span>
+
+                        <h2 className="mt-2 text-lg font-semibold">
+                            {nextProject.title}
+                        </h2>
+                    </div>
+
+                    <div className="studio-icon">
+                        <ArrowRight size={24} />
+                    </div>
+                </Link>
+            )}
         </main>
     );
 }

@@ -1,0 +1,911 @@
+.home-redesign {
+    min-width: 0;
+}
+
+.home-redesign .candy-hero-layout {
+    gap: clamp(24px, 5vw, 52px);
+}
+
+.home-redesign .candy-hero-content {
+    min-width: 0;
+}
+
+.home-overview {
+    display: flex;
+    flex-direction: column;
+    gap: 34px;
+    margin-top: 28px;
+    padding-bottom: 32px;
+    min-width: 0;
+}
+
+.home-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.home-overview .home-stat-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    border-radius: 17px;
+    min-width: 0;
+    color: var(--portfolio-text);
+    text-decoration: none;
+}
+
+.home-stat-card strong {
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.3;
+}
+
+.home-stat-card p {
+    margin-top: 4px;
+    font-size: 11px;
+    color: var(--portfolio-muted);
+    overflow-wrap: anywhere;
+}
+
+.home-stat-card .studio-icon {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+}
+
+.home-stat-arrow {
+    margin-left: auto;
+    align-self: flex-start;
+    flex-shrink: 0;
+    color: var(--portfolio-accent);
+}
+
+.home-overview-section {
+    min-width: 0;
+}
+
+.home-section-heading,
+.github-dashboard-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.home-section-heading h2,
+.home-connect h2,
+.github-dashboard-header h2 {
+    margin-top: 6px;
+    font-size: clamp(20px, 3vw, 26px);
+    font-weight: 700;
+    color: var(--portfolio-text);
+    line-height: 1.4;
+}
+
+.home-section-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    width: fit-content;
+    color: var(--portfolio-accent);
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.home-section-link:hover svg {
+    translate: 3px 0;
+}
+
+.home-section-link svg {
+    transition: translate 0.2s ease;
+}
+
+.home-area-grid,
+.home-featured-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.home-overview .home-area-card,
+.home-overview .home-featured-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    min-width: 0;
+    padding: 18px;
+    border-radius: 18px;
+}
+
+.home-area-card .studio-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 13px;
+}
+
+.home-area-card h3,
+.home-featured-card h3 {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--portfolio-text);
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.home-area-card p,
+.home-featured-card p {
+    flex: 1;
+    font-size: 13px;
+    line-height: 1.75;
+    overflow-wrap: anywhere;
+}
+
+.home-overview-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.home-overview-tags .studio-badge {
+    font-size: 10px;
+}
+
+.home-overview .home-featured-card {
+    padding: 13px;
+    align-items: stretch;
+}
+
+.home-project-thumbnail {
+    position: relative;
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    border-radius: 12px;
+    border: 1px solid var(--studio-border);
+    background: var(--studio-glass);
+}
+
+.home-project-image {
+    object-fit: contain;
+    transition: transform 0.3s ease;
+}
+
+.home-project-thumbnail:hover .home-project-image {
+    transform: scale(1.035);
+}
+
+.home-project-arrow {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 9px;
+    background: rgb(255 255 255 / 85%);
+    color: #79519b;
+}
+
+.home-project-placeholder {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    gap: 10px;
+    padding: 12px;
+    color: var(--portfolio-accent);
+    text-align: center;
+    font-size: 11px;
+}
+
+.home-project-content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    min-width: 0;
+    padding: 4px 5px 7px;
+}
+
+.home-project-actions,
+.home-connect-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+.home-overview .home-connect {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 28px 20px;
+    border-radius: 22px;
+    text-align: center;
+}
+
+.home-connect .studio-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 15px;
+}
+
+.home-connect p {
+    max-width: 460px;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.home-connect-actions {
+    justify-content: center;
+}
+
+.home-connect-actions a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+}
+
+.github-dashboard {
+    width: 100%;
+    min-width: 0;
+    margin: 40px 0 20px;
+    scroll-margin-top: 110px;
+}
+
+.github-dashboard-header p {
+    margin-top: 5px;
+    font-size: 13px;
+}
+
+.github-dashboard-statistics {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+}
+
+.github-dashboard .github-stat-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 16px;
+    min-width: 0;
+    border-radius: 17px;
+}
+
+.github-stat-card .studio-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+}
+
+.github-stat-card strong {
+    font-size: 26px;
+    line-height: 1.2;
+    font-weight: 700;
+    color: var(--portfolio-text);
+    font-variant-numeric: tabular-nums;
+}
+
+.github-stat-card>span {
+    color: var(--portfolio-muted);
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+
+.github-dashboard .github-dashboard-toolbar {
+    padding: 18px;
+    margin-top: 18px;
+    border-radius: 18px;
+}
+
+.github-dashboard-toolbar h3 {
+    margin-bottom: 14px;
+    font-weight: 600;
+    font-size: 15px;
+}
+
+.github-dashboard-controls {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 180px;
+    gap: 12px;
+}
+
+.github-dashboard .github-search,
+.github-dashboard .github-sort {
+    min-width: 0;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--studio-border);
+    background: var(--studio-glass);
+    color: var(--portfolio-text);
+}
+
+.github-dashboard .github-search {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+}
+
+.github-search svg {
+    flex-shrink: 0;
+    color: var(--portfolio-accent);
+}
+
+.github-search input,
+.command-search input {
+    width: 100%;
+    min-width: 0;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--portfolio-text);
+    font-size: 13px;
+}
+
+.github-search input::placeholder,
+.command-search input::placeholder {
+    color: var(--portfolio-muted);
+}
+
+.github-search:focus-within {
+    border-color: var(--portfolio-accent);
+}
+
+.github-search input::-webkit-search-cancel-button,
+.command-search input::-webkit-search-cancel-button {
+    display: none;
+}
+
+.github-search button,
+.command-search button {
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    color: var(--portfolio-accent);
+    cursor: pointer;
+}
+
+.github-dashboard .github-sort {
+    width: 100%;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.github-sort option {
+    background: #f8f2ff;
+    color: #493b55;
+}
+
+.dark .github-sort option {
+    background: #695574;
+    color: #faf5ff;
+}
+
+.github-language-filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 15px;
+}
+
+.github-dashboard .github-language-filter,
+.final-small-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 11px;
+    border-radius: 9px;
+    border: 1px solid var(--studio-border);
+    background: var(--studio-glass);
+    color: var(--portfolio-text);
+    font-size: 11px;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.github-language-filter:hover,
+.final-small-button:hover {
+    background: var(--studio-glass-hover);
+}
+
+.github-language-filter[aria-pressed="true"] {
+    background: linear-gradient(120deg,
+            #ddd6fe,
+            #fbcfe8);
+    color: #65418e;
+    border-color: #b49bde;
+    font-weight: 600;
+}
+
+.github-language-dot {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    flex-shrink: 0;
+    border-radius: 50%;
+}
+
+.github-dashboard-summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding-top: 13px;
+    margin-top: 15px;
+    border-top: 1px solid var(--studio-border);
+    font-size: 12px;
+    color: var(--portfolio-muted);
+}
+
+.github-dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 18px;
+}
+
+.github-dashboard .github-dashboard-repo {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    min-width: 0;
+    padding: 16px;
+    border-radius: 17px;
+    color: var(--portfolio-text);
+    text-decoration: none;
+}
+
+.github-dashboard-repo h3 {
+    font-size: 15px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+.github-dashboard-repo p {
+    flex: 1;
+    font-size: 12px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.github-dashboard .github-repo-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    color: var(--portfolio-accent);
+}
+
+.github-repo-top .studio-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+}
+
+.github-dashboard .github-repo-info {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 9px;
+    font-size: 11px;
+    color: var(--portfolio-muted);
+}
+
+.github-repo-info>span,
+.github-repo-date {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.github-dashboard .github-repo-date {
+    padding-top: 10px;
+    border-top: 1px solid var(--studio-border);
+    font-size: 11px;
+    color: var(--portfolio-muted);
+}
+
+.github-dashboard .github-dashboard-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 18px;
+    padding: 30px 20px;
+    border-radius: 18px;
+    text-align: center;
+    color: var(--portfolio-accent);
+}
+
+.github-dashboard-empty h3 {
+    color: var(--portfolio-text);
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.github-dashboard-note {
+    margin-top: 14px;
+    color: var(--portfolio-muted);
+    font-size: 11px;
+    text-align: center;
+}
+
+.final-skeleton {
+    border-radius: 7px;
+    background: color-mix(in srgb,
+            var(--portfolio-accent) 12%,
+            transparent);
+    animation: finalSkeletonPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes finalSkeletonPulse {
+
+    0%,
+    100% {
+        opacity: 0.5;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+.command-trigger {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    min-width: 34px;
+    height: 34px;
+    padding: 5px 8px;
+    border: 1px solid var(--studio-border);
+    border-radius: 9px;
+    color: var(--portfolio-accent);
+    background: var(--studio-glass);
+    cursor: pointer;
+}
+
+.command-trigger kbd {
+    font-family: inherit;
+    font-size: 10px;
+}
+
+.command-dialog {
+    position: fixed;
+    inset: 0;
+    width: calc(100% - 28px);
+    max-width: 520px;
+    max-height: 80dvh;
+    padding: 0;
+    margin: auto;
+    overflow: hidden;
+    border-radius: 20px;
+    border: 1px solid rgb(255 255 255 / 75%);
+    color: var(--portfolio-text);
+    background: linear-gradient(135deg,
+            rgb(255 249 253 / 98%),
+            rgb(241 232 255 / 97%),
+            rgb(255 238 232 / 98%));
+    box-shadow: 0 25px 70px rgb(73 59 85 / 20%);
+    pointer-events: auto;
+}
+
+.command-dialog:not([open]) {
+    display: none;
+}
+
+.command-dialog[open] {
+    animation: commandOpen 0.22s ease-out;
+}
+
+.command-dialog::backdrop {
+    background: rgb(73 59 85 / 22%);
+    backdrop-filter: blur(4px);
+}
+
+.command-shell {
+    display: flex;
+    flex-direction: column;
+    max-height: 80dvh;
+    min-height: 0;
+    padding: 15px;
+}
+
+.command-search {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 6px 15px;
+    border-bottom: 1px solid var(--studio-border);
+    color: var(--portfolio-accent);
+}
+
+.command-search>svg {
+    flex-shrink: 0;
+}
+
+.command-search input {
+    font-size: 15px;
+}
+
+.command-results {
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 8px 0;
+    scrollbar-width: thin;
+}
+
+.command-group {
+    padding: 9px 10px;
+    color: var(--portfolio-muted);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+
+.command-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 11px;
+    border-radius: 10px;
+    color: var(--portfolio-text);
+    font-size: 13px;
+    text-align: left;
+    cursor: pointer;
+}
+
+.command-item>svg {
+    flex-shrink: 0;
+}
+
+.command-item>span {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.command-item[data-active="true"],
+.command-item:hover {
+    background: #e2d7f6;
+    color: #65418e;
+}
+
+.command-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    padding: 28px 10px;
+    color: var(--portfolio-muted);
+    text-align: center;
+    font-size: 13px;
+}
+
+.command-footer {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 12px 5px 0;
+    border-top: 1px solid var(--studio-border);
+    color: var(--portfolio-muted);
+    font-size: 10px;
+}
+
+.dark .command-dialog {
+    background: linear-gradient(135deg,
+            #64516f,
+            #70577c,
+            #775d77);
+    border-color: rgb(255 255 255 / 25%);
+}
+
+.dark .command-dialog::backdrop {
+    background: rgb(38 24 48 / 35%);
+}
+
+.dark .command-item[data-active="true"],
+.dark .command-item:hover {
+    background: rgb(221 214 254 / 20%);
+    color: var(--portfolio-text);
+}
+
+@keyframes commandOpen {
+    from {
+        opacity: 0;
+        transform: translateY(8px) scale(0.98);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+body:has(dialog[open]) {
+    overflow: hidden;
+}
+
+.candy-scroll-progress-fill {
+    width: 100%;
+    transform-origin: left center;
+    will-change: transform;
+    background: linear-gradient(90deg,
+            #a78bca,
+            #d8a4d5,
+            #f9a8d4,
+            #fdba9a,
+            #c4b5fd);
+    box-shadow: none;
+    animation: none !important;
+    transition: none !important;
+}
+
+.home-stat-card,
+.home-area-card,
+.home-featured-card,
+.github-stat-card,
+.github-dashboard-repo {
+    transition:
+        transform 0.22s ease,
+        background-color 0.22s ease,
+        border-color 0.22s ease;
+}
+
+@media (hover: hover) {
+
+    .home-stat-card:hover,
+    .home-area-card:hover,
+    .home-featured-card:hover,
+    .github-stat-card:hover,
+    .github-dashboard-repo:hover {
+        transform: translateY(-3px);
+        background: var(--studio-glass-hover);
+    }
+}
+
+.home-overview :is(a, button):focus-visible,
+.github-dashboard :is(a, button, select):focus-visible,
+.command-dialog button:focus-visible,
+.command-trigger:focus-visible {
+    outline: 2px solid var(--portfolio-accent);
+    outline-offset: 3px;
+}
+
+@media (max-width: 900px) {
+    .github-dashboard-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .home-stat-arrow,
+    .command-trigger kbd {
+        display: none;
+    }
+}
+
+@media (max-width: 640px) {
+    .home-overview {
+        gap: 25px;
+        margin-top: 22px;
+    }
+
+    .home-stat-grid,
+    .home-area-grid,
+    .home-featured-grid,
+    .github-dashboard-grid,
+    .github-dashboard-controls {
+        grid-template-columns: 1fr;
+    }
+
+    .github-dashboard-statistics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .home-overview .home-area-card,
+    .home-overview .home-stat-card,
+    .github-dashboard .github-stat-card,
+    .github-dashboard .github-dashboard-toolbar {
+        padding: 14px;
+    }
+
+    .github-stat-card strong {
+        font-size: 23px;
+    }
+
+    .command-shell {
+        padding: 12px;
+    }
+
+    .command-search input {
+        font-size: 13px;
+    }
+
+    .home-stat-arrow {
+        display: block;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .home-overview *,
+    .github-dashboard *,
+    .command-dialog,
+    .command-dialog *,
+    .candy-scroll-progress-fill {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .home-stat-card:hover,
+    .home-area-card:hover,
+    .home-featured-card:hover,
+    .github-stat-card:hover,
+    .github-dashboard-repo:hover,
+    .home-project-thumbnail:hover .home-project-image {
+        transform: none;
+    }
+}
+
+.github-dashboard {
+    margin-top: 40px;
+    margin-bottom: 28px;
+}
+
+.github-dashboard .github-dashboard-header {
+    position: static;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 16px;
+    padding: 0;
+    margin: 0 0 22px;
+
+    background: transparent !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    box-shadow: none !important;
+
+    border: none;
+    border-radius: 0;
+}
+
+.github-dashboard-statistics {
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.github-dashboard .github-dashboard-toolbar {
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+.github-dashboard-grid {
+    gap: 16px;
+    margin-top: 20px;
+}
